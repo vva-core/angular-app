@@ -1,10 +1,16 @@
-<nav class="navbar">
-  <span class="brand">MyApp</span>
-  <button class="logout-btn" (click)="logout()">Logout</button>
-  <ng-component></ng-component>
-</nav>
+<div class="layout">
+  <app-sidebar />
 
-<main class="container">
-  <h1>Welcome Home 👋</h1>
-  <p>You are successfully logged in.</p>
-</main>
+  <div class="main-wrapper">
+    <header class="header">
+      <h1 class="page-title">{{ title() }}</h1>
+      <div class="header-actions">
+        <button class="logout-btn" (click)="logout()">Logout</button>
+      </div>
+    </header>
+
+    <main class="content">
+      <router-outlet />
+    </main>
+  </div>
+</div>
