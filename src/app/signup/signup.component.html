@@ -1,0 +1,73 @@
+<div class="signup-container">
+  <div class="signup-card">
+    <h2>Create Account</h2>
+    <form>
+      <div class="form-group">
+        <label for="name">Full Name</label>
+        <input
+          [formField]="signupForm.name"
+          type="text"
+          id="name"
+          placeholder="Enter your full name"
+        />
+        @if (signupForm.name().invalid() && signupForm.name().touched()) {
+          <ul class="error-list">
+            @for (error of signupForm.name().errors(); track error.message) {
+              <li>{{ error.message }}</li>
+            }
+          </ul>
+        }
+      </div>
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input
+          [formField]="signupForm.email"
+          type="text"
+          id="email"
+          placeholder="Enter your email"
+        />
+        @if (signupForm.email().invalid() && signupForm.email().touched()) {
+          <ul class="error-list">
+            @for (error of signupForm.email().errors(); track error.message) {
+              <li>{{ error.message }}</li>
+            }
+          </ul>
+        }
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input
+          [formField]="signupForm.password"
+          type="password"
+          id="password"
+          placeholder="Create a password"
+        />
+        @if (signupForm.password().invalid() && signupForm.password().touched()) {
+          <ul class="error-list">
+            @for (error of signupForm.password().errors(); track error.message) {
+              <li>{{ error.message }}</li>
+            }
+          </ul>
+        }
+      </div>
+      <div class="form-group">
+        <label for="confirmPassword">Confirm Password</label>
+        <input
+          [formField]="signupForm.confirmPassword"
+          type="password"
+          id="confirmPassword"
+          placeholder="Confirm your password"
+        />
+        @if (signupForm.confirmPassword().invalid() && signupForm.confirmPassword().touched()) {
+          <ul class="error-list">
+            @for (error of signupForm.confirmPassword().errors(); track error.message) {
+              <li>{{ error.message }}</li>
+            }
+          </ul>
+        }
+      </div>
+      <button type="submit" class="signup-button" (click)="onSubmit($event)">Create Account</button>
+    </form>
+    <p class="login-link">Already have an account? <a (click)="toLogin()">Sign in</a></p>
+  </div>
+</div>
